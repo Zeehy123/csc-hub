@@ -33,11 +33,12 @@ async function refreshAccess() {
 }
 
 async function request(path, { method = 'GET', body, auth = true } = {}, retry = true) {
-  const headers = { 'Content-Type': 'application/json' }
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData
+  const headers = isForm ? {} : { 'Content-Type': 'application/json' }
   if (auth && store.access) headers.Authorization = `Bearer ${store.access}`
   let res
   try {
-    res = await fetch(`${BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined })
+    res = await fetch(`${BASE}${path}`, { method, headers, body: body ? (isForm ? body : JSON.stringify(body)) : undefined })
   } catch {
     throw new Error('Cannot reach the server. Check your connection and try again.')
   }
@@ -86,4 +87,15 @@ export const api = {
   submit: (id, answers) => request(`/exams/attempts/${id}/submit/`, { method: 'POST', body: { answers } }),
   modelAnswer: (itemId) => request(`/exams/items/${itemId}/model/`),
   progress: () => request('/exams/progress/'),
+
+  aiStatus: () => request('/materials/ai-status/'),
+  materials: (course) => request(`/materials/${course ? `?course=${course}` : ''}`),
+  material: (id) => request(`/materials/${id}/`),
+  addMaterial: (formData) => request('/materials/', { method: 'POST', body: formData }),
+  deleteMaterial: (id) => request(`/materials/${id}/`, { method: 'DELETE' }),
+  insight: (id, body) => request(`/materials/${id}/insight/`, { method: 'POST', body }),
+  askMaterial: (id, question) => request(`/materials/${id}/ask/`, { method: 'POST', body: { question } }),
+  generate: (id, body) => request(`/materials/${id}/generate/`, { method: 'POST', body }),
+  materialQuestions: (id) => request(`/materials/${id}/questions/`),
+  deleteGenerated: (id) => request(`/materials/questions/${id}/`, { method: 'DELETE' }),
 }

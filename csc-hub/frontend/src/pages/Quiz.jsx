@@ -101,6 +101,7 @@ export default function Quiz() {
           <span className="pill">{item.topic_title}</span>
           <span className="pill">{item.marks} {item.marks === 1 ? 'mark' : 'marks'}</span>
           <span className="pill">{item.difficulty}</span>
+          {item.ai_generated && <span className="pill ai">✨ AI-generated</span>}
         </div>
         <h2>{scenarioPartNo ? `Part ${scenarioPartNo}: ` : ''}{item.text}</h2>
 

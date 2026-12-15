@@ -15,6 +15,8 @@ export default function Practice() {
   const [kind, setKind] = useState(COUNTS[params.get('kind')] ? params.get('kind') : 'mcq')
   const [count, setCount] = useState(10)
   const [timed, setTimed] = useState(false)
+  const [source, setSource] = useState(['official', 'mine', 'all'].includes(params.get('source')) ? params.get('source') : 'official')
+  const material = params.get('material') || ''
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -33,7 +35,7 @@ export default function Practice() {
     setError('')
     setBusy(true)
     try {
-      const a = await api.startAttempt({ course: slug, kind, count, timed, topic: topic || null })
+      const a = await api.startAttempt({ course: slug, kind, count, timed, topic: topic || null, source, material: material || null })
       nav(`/practice/${a.id}`)
     } catch (e) {
       setError(e.message)
@@ -76,6 +78,15 @@ export default function Practice() {
             </button>
           ))}
         </div>
+
+        <label>Questions from
+          <select value={source} onChange={(e) => setSource(e.target.value)}>
+            <option value="official">Official question bank</option>
+            <option value="mine">My AI-generated questions</option>
+            <option value="all">Both</option>
+          </select>
+        </label>
+        {material && <p className="muted small-text">Only questions generated from the material you selected.</p>}
 
         <div className="row2">
           <label>{kind === 'scenario' ? 'Number of scenarios' : 'Number of questions'}

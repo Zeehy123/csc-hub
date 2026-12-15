@@ -1,8 +1,12 @@
+"""Starter 400L courses. Topics are DRAFTS based on the usual syllabus:
+replace them with your lecturers' real outlines in the admin."""
+
 COURSES = [
     {
         'code': 'CSC 405', 'title': 'Ethics and Legal Issues in Computer Science',
         'units': 2, 'status': 'C', 'color': '#f472b6',
         'lecturers': 'Dr Aiyeniko, Dr Odumabo, Mr Akintayo',
+        'description': 'Professional responsibility, law and the social impact of computing.',
         'topics': [
             'Introduction to ethics and professionalism',
             'Codes of ethics (ACM, IEEE, NCS)',
@@ -18,6 +22,7 @@ COURSES = [
         'code': 'INS 401', 'title': 'Project Management',
         'units': 2, 'status': 'C', 'color': '#f59e0b',
         'lecturers': 'Dr Adedokun, Mrs Orioke',
+        'description': 'Planning, scheduling, costing and controlling projects.',
         'topics': [
             'Project concepts and life cycle',
             'Project selection and initiation',
@@ -33,6 +38,7 @@ COURSES = [
         'code': 'CSC 437', 'title': 'Artificial Intelligence',
         'units': 2, 'status': 'C', 'color': '#8b5cf6',
         'lecturers': 'Prof. Enikuomehin, Dr Adenowo, Dr Adedokun, Dr Oloyede',
+        'description': 'Agents, search, knowledge representation and machine learning foundations.',
         'topics': [
             'Introduction, history and intelligent agents',
             'Problem solving and uninformed search',
@@ -48,6 +54,7 @@ COURSES = [
         'code': 'CSC 427', 'title': 'Computational Science and Numerical Methods',
         'units': 3, 'status': 'C', 'color': '#38bdf8',
         'lecturers': 'Prof Aribisala, Dr. Aiyeniko, Dr Odumabo',
+        'description': 'Numerical algorithms for equations, integration and differential equations.',
         'topics': [
             'Errors and floating-point arithmetic',
             'Roots of nonlinear equations',
@@ -62,6 +69,7 @@ COURSES = [
         'code': 'CSC 413', 'title': 'Software Engineering',
         'units': 3, 'status': 'C', 'color': '#10b981',
         'lecturers': 'Dr Adenowo, Dr Ajagbe, Mr Lawal',
+        'description': 'Processes, requirements, design, testing and maintenance of software.',
         'topics': [
             'Software process models',
             'Requirements engineering',

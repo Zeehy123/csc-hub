@@ -55,6 +55,7 @@ export default function Results() {
             <article className="card review">
               <div className="q-meta">
                 <span className="pill">{it.topic_title}</span>
+                {it.ai_generated && <span className="pill ai">✨ AI-generated · verify with your notes</span>}
                 <span className={`pill ${it.kind === 'mcq' ? (it.is_correct ? 'good' : 'bad') : ''}`}>
                   {it.awarded} / {it.marks} marks
                 </span>

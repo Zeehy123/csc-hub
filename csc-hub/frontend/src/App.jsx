@@ -9,6 +9,8 @@ import Practice from './pages/Practice'
 import Quiz from './pages/Quiz'
 import Results from './pages/Results'
 import ProgressPage from './pages/ProgressPage'
+import Materials from './pages/Materials'
+import MaterialPage from './pages/MaterialPage'
 
 function Protected() {
   const { user, loading } = useAuth()
@@ -26,6 +28,8 @@ export default function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/course/:slug" element={<CoursePage />} />
         <Route path="/topic/:id" element={<TopicPage />} />
+        <Route path="/materials" element={<Materials />} />
+        <Route path="/materials/:id" element={<MaterialPage />} />
         <Route path="/practice" element={<Practice />} />
         <Route path="/practice/:id" element={<Quiz />} />
         <Route path="/results/:id" element={<Results />} />

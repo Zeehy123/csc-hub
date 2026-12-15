@@ -9,6 +9,7 @@ export default function Layout() {
         <Link to="/" className="logo"><span>&gt;_</span> CSC Hub</Link>
         <nav className="nav-links">
           <NavLink to="/" end>Courses</NavLink>
+          <NavLink to="/materials">My materials</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/progress">Progress</NavLink>
         </nav>

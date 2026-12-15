@@ -101,6 +101,7 @@ export default function TopicPage() {
             {topic.completed ? '✓ Completed' : 'Mark as completed'}
           </button>
           <Link className="btn small" to={`/practice?course=${c.slug}&topic=${topic.id}`}>🎯 Practise this topic</Link>
+          <Link className="btn small" to={`/materials?course=${c.slug}&topic=${topic.id}`}>✨ Add my own material</Link>
         </div>
       </section>
 

@@ -51,6 +51,15 @@ export default function Dashboard() {
         </section>
       )}
 
+      <Link to="/materials" className="cta">
+        <span>✨</span>
+        <div>
+          <b>Got notes, slides or a link you don’t fully understand?</b>
+          <small>Add it and the AI will explain it, list the key terms, and write practice questions from it.</small>
+        </div>
+        <i>Add material →</i>
+      </Link>
+
       <h2 className="section-title">Your courses</h2>
       {!courses && !error && <p className="muted">Loading courses…</p>}
       <section className="course-grid">

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.text import slugify
 
 
 class Course(models.Model):
@@ -8,6 +9,7 @@ class Course(models.Model):
         ELECTIVE = 'E', 'Elective'
 
     code = models.CharField(max_length=10, unique=True)
+    slug = models.SlugField(unique=True, blank=True)
     title = models.CharField(max_length=200)
     units = models.PositiveSmallIntegerField()
     status = models.CharField(max_length=1, choices=Status.choices, default=Status.CORE)
@@ -18,6 +20,11 @@ class Course(models.Model):
 
     class Meta:
         ordering = ['code']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.code)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f'{self.code}: {self.title}'
@@ -57,3 +64,24 @@ class Resource(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Note(models.Model):
+    """A student's private note on a topic."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notes')
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name='notes')
+    content = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ('user', 'topic')
+
+
+class TopicProgress(models.Model):
+    """Exists when the student has marked the topic as completed."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='topic_progress')
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name='progress')
+    completed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'topic')

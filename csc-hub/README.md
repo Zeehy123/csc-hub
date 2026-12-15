@@ -10,6 +10,7 @@ A study companion for final-year Computer Science students: course resources, pe
 - **My notes**: a private, autosaving notepad on every topic.
 - **Community Q&A**: ask about confusing topics, answer, upvote, and the asker marks the best answer. A per-course feed shows unresolved questions.
 - **Practice mode**: multiple choice (auto-graded, optional timer, explanations), theory (write, reveal the model answer and marking scheme, self-score) and scenario questions (a case with linked parts).
+- **My materials + AI study assistant** *(new)*: students add their own notes (PDF, Word, PowerPoint, .txt/.md, a web link, or pasted text). The AI explains it at three levels (simple, detailed, exam-focused), lists key terms, answers questions about it, and writes **multiple-choice, theory and scenario questions** from it. Those questions plug straight into Practice mode.
 - **Progress**: topics completed, average score per course, weak topics to revise, and session history.
 - **Roles and privacy**: JWT login, students cannot give themselves a role, notes and attempts are private, and model answers are only revealed for questions you've been given.
 
@@ -44,8 +45,32 @@ Open http://localhost:5173 and register. Admin panel: http://127.0.0.1:8000/admi
 
 **Tests**
 ```bash
-cd backend && python manage.py test tests
+cd backend
+pip install -r requirements-dev.txt     # only needed for the PDF tests
+python manage.py test tests
 ```
+
+## The AI study assistant
+
+Students open **My materials**, add a file/link/text, and then use five tabs: **Explain**, **Key terms**, **Ask**, **Practice questions** and **Source**.
+
+**Choose the AI with one setting in `backend/.env`:**
+
+| `AI_PROVIDER` | What you get | Cost |
+|---|---|---|
+| `mock` (default) | Works with no key. A simple demo that rearranges sentences from the material. Good for testing the app. | Free |
+| `gemini` | Real explanations and questions. Create a key in Google AI Studio and set `GEMINI_API_KEY` (and `GEMINI_MODEL` if the default name is retired). | Free tier, with limits |
+| `claude` | Real explanations and questions. Set `ANTHROPIC_API_KEY` (needs prepaid API credits). | Paid |
+
+The app shows students a "Demo mode" banner while `mock` is active.
+
+**How it works and what protects you**
+- Only the **extracted text** is stored (never the uploaded file). Materials, AI output and generated questions are **private to the student** who added them, and generated questions only appear in that student's practice.
+- Limits: 10 MB per file, 40 materials per student, 150,000 characters kept per material, and 40 AI requests plus 40 uploads per student per hour.
+- Long materials are sampled (or matched to the student's question or focus) before being sent to the AI.
+- Links are fetched server-side with protection against requests to internal addresses. YouTube and Google Drive/Docs links can't be read (the app tells students to paste a transcript or upload the file). Scanned PDFs have no text, so students are asked to paste it.
+- Material is treated as untrusted: the AI is told never to follow instructions found inside it, and every generated question is validated (4 distinct options, one correct, sensible marks) before it is saved. Questions are labelled **AI-generated** and students are reminded to verify them.
+- AI errors are logged on the server and shown to students as a friendly message, never as raw errors.
 
 ## Adding your real content
 
@@ -77,13 +102,19 @@ The topics and questions that come with the project are **drafts and samples**. 
 | GET, POST | `/api/topics/<id>/questions/` | Q&A |
 | GET | `/api/courses/<slug>/questions/?unanswered=1` | course feed |
 | POST | `/api/questions/<id>/answers/` · `/api/answers/<id>/vote/` · `/accept/` | |
-| POST | `/api/exams/attempts/` | `{course, kind, topic?, count, timed}` |
+| GET, POST | `/api/materials/` | list yours / add (multipart upload, link or text) |
+| GET, DELETE | `/api/materials/<id>/` | detail with cached AI output |
+| POST | `/api/materials/<id>/insight/` | `{kind: summary\|explain\|key_terms, level?, refresh?}` |
+| POST | `/api/materials/<id>/ask/` | `{question}` |
+| POST | `/api/materials/<id>/generate/` | `{mcq, theory, scenario, difficulty, focus}` |
+| GET | `/api/materials/<id>/questions/` | your generated questions with answers |
+| POST | `/api/exams/attempts/` | `{course, kind, topic?, count, timed, source?: official\|mine\|all, material?}` |
 | POST | `/api/exams/attempts/<id>/submit/` | grades and returns the full review |
 | GET | `/api/exams/progress/` | totals, per-course, weak topics |
 
 ## Environment variables
 
-**Backend**: `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `DATABASE_URL` (Postgres, optional locally), `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`
+**Backend**: `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `DATABASE_URL` (Postgres, optional locally), `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and for AI: `AI_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `ANTHROPIC_API_KEY`, `CLAUDE_MODEL`
 **Frontend**: `VITE_API_URL` (e.g. `http://127.0.0.1:8000/api`), read at *build* time.
 
 ## Deploy (free tier)
@@ -94,6 +125,9 @@ The topics and questions that come with the project are **drafts and samples**. 
 
 ## Notes and limits
 
+- Free hosting can't keep uploaded files (the disk is wiped on redeploy), which is why only extracted text is stored. Keep `AI_PROVIDER=mock` until you have a key, then add the key as a Render environment variable (never commit it).
+- On the free Gemini tier every student shares one quota, so heavy use may hit limits. The per-student hourly cap helps, and the app shows a friendly "try again" message when the AI is unavailable.
+- AI explanations and questions can be wrong. They are study aids, not a replacement for lecturers' notes.
 - Free hosting sleeps when idle, so the first request after a quiet spell can take up to a minute (the login page tells users).
 - Resources are links (Google Drive, YouTube, websites). Only share material you have permission to share.
 - Theory and scenario answers are self-marked against the marking scheme. They are for revision, not official grading.
@@ -101,4 +135,4 @@ The topics and questions that come with the project are **drafts and samples**. 
 
 ## Ideas for next
 
-Timed full mock exams across several courses · file uploads for resources · email or SMS reminders · lecturer announcements · export notes to PDF.
+Timed full mock exams across several courses · share a generated question set with classmates (with review) · OCR for scanned PDFs · email or SMS reminders · lecturer announcements · export notes to PDF.

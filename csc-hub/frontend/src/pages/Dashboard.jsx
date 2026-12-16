@@ -98,6 +98,7 @@ export default function Dashboard() {
             <article
               key={c.id}
               className="course-card"
+              style={{ "--c": c.color }}
               onClick={() => nav(`/course/${c.slug}`)}
             >
               <div className="course-top">
@@ -105,7 +106,7 @@ export default function Dashboard() {
                   <span className="code">{c.code}</span>
                   <h3>{c.title}</h3>
                 </div>
-                <Ring value={pct} color="var(--accent2)" />
+                <Ring value={pct} color={c.color} />
               </div>
               <p className="muted small-text">{c.description}</p>
               <div className="meta">

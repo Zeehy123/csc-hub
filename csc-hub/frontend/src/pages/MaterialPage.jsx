@@ -107,7 +107,7 @@ export default function MaterialPage() {
   const practiceBase = `/practice?course=${m.course.slug}&source=mine&material=${m.id}`
 
   return (
-    <div style={{ '--c': m.course.color }}>
+    <div>
       <Link to="/materials" className="back">← My materials</Link>
 
       <section className="course-hero">

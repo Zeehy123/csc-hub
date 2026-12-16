@@ -47,7 +47,7 @@ export default function Practice() {
   const course = courses.find((c) => c.slug === slug)
 
   return (
-    <div style={{ '--c': course?.color || 'var(--accent)' }}>
+    <div>
       <section className="page-head">
         <p className="eyebrow">Practice mode</p>
         <h1>Test yourself</h1>

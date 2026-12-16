@@ -31,14 +31,14 @@ export default function ProgressPage() {
         {p.courses.map((c) => {
           const pct = c.topic_count ? Math.round((100 * c.done_count) / c.topic_count) : 0
           return (
-            <Link key={c.slug} to={`/course/${c.slug}`} className="prog-row" style={{ '--c': c.color }}>
+            <Link key={c.slug} to={`/course/${c.slug}`} className="prog-row">
               <div>
                 <span className="code">{c.code}</span>
                 <b>{c.title}</b>
                 <small>{c.done_count}/{c.topic_count} topics · {c.attempts} sessions</small>
               </div>
               <div className="prog-rings">
-                <Ring value={pct} size={52} stroke={5} color={c.color} />
+                <Ring value={pct} size={52} stroke={5} color="var(--accent2)" />
                 <Ring value={c.avg_percent ?? 0} size={52} stroke={5} color="var(--good)" label={c.avg_percent != null ? `${c.avg_percent}%` : '–'} />
               </div>
             </Link>

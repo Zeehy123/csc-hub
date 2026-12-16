@@ -28,7 +28,7 @@ export default function CoursePage() {
   const pct = course.topic_count ? Math.round((100 * course.done_count) / course.topic_count) : 0
 
   return (
-    <div style={{ '--c': course.color }}>
+    <div>
       <Link to="/" className="back">← All courses</Link>
       <section className="course-hero">
         <span className="code">{course.code}</span>

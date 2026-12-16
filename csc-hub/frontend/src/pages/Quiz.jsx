@@ -80,7 +80,7 @@ export default function Quiz() {
     : null
 
   return (
-    <div style={{ '--c': att.course.color }} className="quiz">
+    <div className="quiz">
       <div className="quiz-top">
         <span className="code">{att.course.code}</span>
         <span className="muted">Question {idx + 1} of {att.items.length}</span>

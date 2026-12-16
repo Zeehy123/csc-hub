@@ -161,7 +161,7 @@ export default function Materials() {
 
       <section className="mat-grid">
         {list?.map((m) => (
-          <Link key={m.id} to={`/materials/${m.id}`} className="mat-card" style={{ '--c': m.course.color }}>
+          <Link key={m.id} to={`/materials/${m.id}`} className="mat-card">
             <div className="mat-top">
               <span className="ic">{ICON[m.kind]}</span>
               <button className="linklike danger" onClick={(e) => remove(e, m)}>Delete</button>

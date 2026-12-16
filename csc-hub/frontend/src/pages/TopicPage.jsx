@@ -90,7 +90,7 @@ export default function TopicPage() {
 
   const c = topic.course
   return (
-    <div style={{ '--c': c.color }}>
+    <div>
       <Link to={`/course/${c.slug}`} className="back">← {c.code}: {c.title}</Link>
 
       <section className="topic-head">

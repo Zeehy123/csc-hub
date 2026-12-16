@@ -20,7 +20,7 @@ export default function Results() {
   const seen = new Set()
 
   return (
-    <div style={{ '--c': r.course.color }}>
+    <div>
       <section className="result-hero">
         <Ring value={r.percent} size={140} stroke={10} color={r.percent >= 60 ? 'var(--good)' : 'var(--warn)'} />
         <div>
